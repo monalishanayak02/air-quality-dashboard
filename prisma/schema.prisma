@@ -1,0 +1,32 @@
+// Prisma schema for the Air Quality Monitoring System
+// Default: SQLite (zero-config local dev)
+// Production: swap provider to "postgresql" and update DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SearchHistory {
+  id        Int      @id @default(autoincrement())
+  city      String
+  country   String?
+  lat       Float
+  lon       Float
+  aqi       Int
+  pm25      Float?
+  pm10      Float?
+  o3        Float?
+  no2       Float?
+  co        Float?
+  so2       Float?
+  category  String
+  createdAt DateTime @default(now())
+
+  @@index([city])
+  @@index([createdAt])
+}
